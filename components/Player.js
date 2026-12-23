@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { count } from "../lib/count";
 import Icon from "./Icon";
 import { VideoCard } from "./Videos";
 
@@ -19,6 +20,8 @@ export default function Player({ item, list, onChange, onClose }) {
     document.documentElement.classList.add("no-scroll");
     return () => { node.close(); document.documentElement.classList.remove("no-scroll"); };
   }, []);
+
+  useEffect(() => count("video", item.id), [item.id]);
 
   useEffect(() => {
     setEnded(false);

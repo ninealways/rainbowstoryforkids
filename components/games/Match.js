@@ -44,7 +44,7 @@ export default function Match() {
   return (
     <main className="page">
       <h1 className="page-title">Find the pairs</h1>
-      {found.length === PAIRS ? <Finish onAgain={again} seed={1} /> : (
+      {found.length === PAIRS ? <Finish game="match" onAgain={again} seed={1} /> : (
         <div className="cards">
           {cards.map((card, i) => {
             const up = open.includes(card) || found.includes(card.item.id);

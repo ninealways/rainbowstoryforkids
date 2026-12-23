@@ -47,3 +47,13 @@ The project can be deployed directly to Vercel. `lib/youtube.js` reads the
 channel's feed and pages at most every five minutes, so new uploads appear by
 themselves. `lib/topics.js` sorts them by title. If YouTube cannot be reached,
 the site shows the list in `lib/saved-videos.js`.
+
+## Stats
+
+`/stats` is a private page with visitors, videos, lessons, games, countries and link taps. Nothing on the site links to it and search engines are told to skip it.
+
+- **Turn it on:** in Netlify, add an environment variable called `STATS_PASSWORD` with at least 12 characters, then deploy again. Without it the page answers "Not found". Changing it signs every browser out.
+- **What is saved:** one record of totals per day in Netlify Blobs. No names, IP addresses or visitor IDs. The browser itself remembers the date of its last visit.
+- **Your own visits:** a browser that has signed in to `/stats` stops being counted.
+- **Test deploys** count separately from the live site.
+- **Adding something new to count:** call `count(kind, id)` from `lib/count.js`, and allow it in `KNOWN` in `app/api/count/route.js`. New pages also need adding to `KNOWN.page`.

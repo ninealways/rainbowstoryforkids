@@ -80,7 +80,7 @@ export default function Pop() {
             </div>
           </>
         )}
-        {round && score === ROUNDS && <Finish onAgain={() => start(set)} />}
+        {round && score === ROUNDS && <Finish game="pop" onAgain={() => start(set)} />}
       </div>
       <Progress value={round ? score : 0} total={ROUNDS} />
     </main>

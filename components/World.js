@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { CAST } from "../lib/cast";
+import { count as tally, countVisit } from "../lib/count";
 import { hush, say, setMuted, sfx } from "../lib/sound";
 import { Character, DRAWINGS, Drawing } from "./Art";
 import FollowBar from "./FollowBar";
@@ -42,6 +43,7 @@ export default function World({ catalogue: first, children }) {
     fetch("/api/catalogue").then((r) => (r.ok ? r.json() : null)).then((fresh) => fresh?.videos?.length && setCatalogue(fresh)).catch(() => {});
   }, []);
 
+  useEffect(() => { countVisit(); tally("page", pathname); }, [pathname]);
   useEffect(() => { setReward(null); setPlaying(null); return hush; }, [pathname]);
 
   const award = useCallback(() => {

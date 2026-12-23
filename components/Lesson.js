@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { hostFor } from "../lib/cast";
+import { count } from "../lib/count";
 import { HINDI, LETTERS, NUMBERS } from "../lib/lessons";
 import { say, sfx } from "../lib/sound";
 import { Character, LessonDrawing } from "./Art";
@@ -38,6 +39,7 @@ export default function Lesson({ topic }) {
   }, [index]);
 
   async function speak(chosen) {
+    count(topic, chosen.id);
     setTalking(true);
     await say(...chosen.say);
     setTalking(false);
@@ -60,7 +62,7 @@ export default function Lesson({ topic }) {
         <button className="round prev" onClick={() => choose(index - 1)} aria-label="Previous"><Icon name="back" /></button>
         <div className="lesson-glyph">
           {tracing
-            ? <TracePad key={item.id} glyph={item.glyph} onDone={award} />
+            ? <TracePad key={item.id} glyph={item.glyph} onDone={() => { award(); count("done", "tracing"); }} />
             : <button className="glyph-button" onClick={() => speak(item)} aria-label={`Hear ${item.glyph}`} lang={item.lang}>
                 <span className="glossy" key={item.id}>{item.glyph}{item.small && <small>{item.small}</small>}</span>
               </button>}

@@ -75,7 +75,7 @@ export default function Count() {
             </div>
           </>
         )}
-        {finished && <Finish onAgain={start} seed={2} />}
+        {finished && <Finish game="count" onAgain={start} seed={2} />}
       </div>
       <Progress value={round ? score : 0} total={ROUNDS} />
     </main>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CAST, CAST_BOX, drawCharacter, loadCastImage } from "../lib/cast";
+import { count } from "../lib/count";
 import { inkOnly } from "../lib/ink";
 import { say, sfx } from "../lib/sound";
 import { DRAWINGS, DRAWING_BOX, drawThing } from "./Art";
@@ -129,7 +130,7 @@ export default function Colouring() {
     sfx("pop");
     show();
     setSteps(steps + 1);
-    if (steps + 1 >= 6 && !book.current.rewarded) { book.current.rewarded = true; award(); }
+    if (steps + 1 >= 6 && !book.current.rewarded) { book.current.rewarded = true; award(); count("done", "colouring"); }
   }
 
   function undo() {
